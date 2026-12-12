@@ -47,7 +47,10 @@
 			return /^`(?<id>[^`]+)`/.exec(title)?.groups?.id ?? undefined;
 		}
 
-		return /\/(?<id>[^/]+)\.(?:tsx|css)$/.exec($urlStore.pathname)
+		// The component survives React navigations to non-feature files
+		return /\/source\/features\/(?<id>[^/]+)\.(?:tsx|css)$/.exec(
+			$urlStore.pathname,
+		)
 			?.groups?.id ?? undefined;
 		// eslint-disable-next-line no-undef -- Global type
 	}) as FeatureId | undefined;
